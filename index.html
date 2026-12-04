@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imagens Prime — Tratamento de Fotos de Imóveis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+
+        :root {
+            --fundo: #121212;
+            --fundo-card: #1e1e1e;
+            --destaque: #d4af37;
+            --texto: #ffffff;
+            --texto-claro: #b0b0b0;
+            --borda: #333333;
+            --botao-whatsapp: #25d366;
+        }
+
+        body {
+            background-color: var(--fundo);
+            color: var(--texto);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            color: var(--destaque);
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            font-size: 1rem;
+            color: var(--texto-claro);
+        }
+
+        .hero {
+            background-color: var(--fundo-card);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            text-align: center;
+            border: 1px solid var(--borda);
+        }
+
+        .hero h2 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--destaque);
+        }
+
+        .comparador-container {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            background: #2a2a2a;
+        }
+
+        .foto-antes, .foto-depois {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .foto-antes {
+            clip-path: inset(0 50% 0 0);
+        }
+
+        .divisoria {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 3px;
+            background: white;
+            transform: translateX(-50%);
+            z-index: 10;
+        }
+
+        .divisoria::before {
+            content: "◀ ▶";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--destaque);
+            color: black;
+            padding: 10px 8px;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .legenda-foto {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--texto-claro);
+            margin-top: 10px;
+        }
+
+        .secao {
+            background-color: var(--fundo-card);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid var(--borda);
+        }
+
+        .secao h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--destaque);
+        }
+
+        .servicos-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .servico-item {
+            background: #2a2a2a;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .servico-item strong {
+            display: block;
+            color: var(--destaque);
+            margin-bottom: 5px;
+        }
+
+        .espaco-video {
+            background: #2a2a2a;
+            border-radius: 8px;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--texto-claro);
+            border: 2px dashed #444;
+        }
+
+        .exemplos-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .exemplo-item {
+            background: #2a2a2a;
+            border-radius: 8px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--texto-claro);
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .preco-box {
+            background: linear-gradient(135deg, #2a2a2a, #1f1f1f);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid var(--destaque);
+        }
+
+        .preco-valor {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--destaque);
+            margin: 10px 0;
+        }
+
+        .botao-whatsapp {
+            display: inline-block;
+            background: var(--botao-whatsapp);
+            color: white;
+            font-weight: bold;
+            padding: 14px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1rem;
+            margin-top: 15px;
+            transition: transform 0.2s;
+        }
+
+        .botao-whatsapp:hover {
+            transform: scale(1.03);
+        }
+
+        .contato-info {
+            margin-top: 20px;
+            font-size: 0.95rem;
+            color: var(--texto-claro);
+            line-height: 1.8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.85rem;
+            color: var(--texto-claro);
+        }
+
+        @media (max-width: 500px) {
+            .servicos-grid {
+                grid-template-columns: 1fr;
+            }
+            .exemplos-grid {
+                grid-template-columns: 1fr;
+            }
+            .comparador-container {
+                height: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>IMAGENS PRIME</h1>
+        <p>Tratamento de Fotos de Imóveis — De fotos comuns a anúncios de alto padrão</p>
+    </header>
+
+    <section class="hero">
+        <h2>Antes e Depois</h2>
+        <div class="comparador-container">
+            <img src="antes.jpg" alt="Antes do tratamento" class="foto-antes">
+            <img src="depois.jpg" alt="Depois do tratamento" class="foto-depois">
+            <div class="divisoria"></div>
+        </div>
+        <div class="legenda-foto">
+            <span>❌ Antes</span>
+            <span>✅ Depois</span>
+        </div>
+        <p style="margin-top: 15px; color: #b0b0b0;">Iluminação HDR • Correção de cor • Nitidez • Ângulo nivelado</p>
+    </section>
+
+    <section class="secao">
+        <h3>O que Entregamos</h3>
+        <div class="servicos-grid">
+            <div class="servico-item">
+                <strong>💡 Luz e Sombra</strong>
+                Ajuste natural de brilho e contraste
+            </div>
+            <div class="servico-item">
+                <strong>🎨 Cores Reais</strong>
+                Correção para tons naturais e confiáveis
+            </div>
+            <div class="servico-item">
+                <strong>🔍 Nitidez</strong>
+                Detalhes nítidos e bem definidos
+            </div>
+            <div class="servico-item">
+                <strong>📐 Alinhamento</strong>
+                Nivelamento e perspectiva correta
+            </div>
+        </div>
+    </section>
+
+    <section class="secao">
+        <h3>Veja em Movimento</h3>
+        <div class="espaco-video">
+            <p>🎬 Vídeo de apresentação</p>
+            <p style="font-size: 0.85rem; margin-top: 8px;">Em breve: transformação em movimento e tour virtual</p>
+        </div>
+    </section>
+
+    <section class="secao">
+        <h3>Mais Resultados</h3>
+        <div class="exemplos-grid">
+            <div class="exemplo-item">
+                Sala<br>
+                <small>Antes → Depois</small>
+            </div>
+            <div class="exemplo-item">
+                Quarto<br>
+                <small>Antes → Depois</small>
+            </div>
+            <div class="exemplo-item">
+                Cozinha<br>
+                <small>Antes → Depois</small>
+            </div>
+            <div class="exemplo-item">
+                Fachada<br>
+                <small>Antes → Depois</small>
+            </div>
+        </div>
+        <p style="margin-top: 15px; font-size: 0.9rem; color: #b0b0b0;">Cada foto é tratada individualmente para valorizar o imóvel da melhor forma possível.</p>
+    </section>
+
+    <section class="secao">
+        <h3>Por que o Imagens Prime?</h3>
+        <div style="line-height: 2; color: #ddd;">
+            <p>✅ Foto original preservada</p>
+            <p>✅ Resultado em poucas horas</p>
+            <p>✅ Sem marca d'água</p>
+            <p>✅ Pronta para usar em anúncios e redes sociais</p>
+            <p>✅ Atendimento direto e personalizado</p>
+        </div>
+    </section>
+
+    <section class="secao">
+        <h3>Quanto Custa</h3>
+        <div class="preco-box">
+            <p>A partir de</p>
+            <div class="preco-valor">R$ 47,00</div>
+            <p>por foto — pagamento único</p>
+            <p style="font-size: 0.9rem; color: #b0b0b0; margin-top: 10px;">Pacotes para imobiliárias com desconto especial</p>
+            
+            <a href="https://wa.me/SEUNUMEROAQUI" target="_blank" class="botao-whatsapp">
+                💬 Solicitar Orçamento
+            </a>
+            
+            <div class="contato-info">
+                <p><strong>WhatsApp:</strong> (XX) XXXXX-XXXX</p>
+                <p><strong>E-mail:</strong> contato@imagensprime.com.br</p>
+                <p>Atendimento em poucas horas. Envie a foto e veja o resultado!</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p><strong>Imagens Prime</strong> — Tratamento de Fotos de Imóveis</p>
+        <p style="margin-top: 5px;">"Transforme suas fotos em anúncios que valorizam seu imóvel"</p>
+    </footer>
+
+</div>
+
+<script>
+    const container = document.querySelector('.comparador-container');
+    const antes = document.querySelector('.foto-antes');
+    let arrastando = false;
+
+    function atualizarDivisoria(x) {
+        const rect = container.getBoundingClientRect();
+        let porcentagem = ((x - rect.left) / rect.width) * 100;
+        porcentagem = Math.max(0, Math.min(100, porcentagem));
+        antes.style.clipPath = `inset(0 ${100 - porcentagem}% 0 0)`;
+    }
+
+    container.addEventListener('mousedown', (e) => {
+        arrastando = true;
+        atualizarDivisoria(e.clientX);
+    });
+
+    document.addEventListener('mousemove', (e) => {
+        if (arrastando) atualizarDivisoria(e.clientX);
+    });
+
+    document.addEventListener('mouseup', () => arrastando = false);
+
+    container.addEventListener('touchstart', (e) => {
+        arrastando = true;
+        atualizarDivisoria(e.touches[0].clientX);
+    });
+
+    container.addEventListener('touchmove', (e) => {
+        if (arrastando) {
+            e.preventDefault();
+            atualizarDivisoria(e.touches[0].clientX);
+        }
+    });
+
+    container.addEventListener('touchend', () => arrastando = false);
+</script>
+
+</body>
+</html>
